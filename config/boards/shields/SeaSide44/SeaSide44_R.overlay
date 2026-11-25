@@ -24,6 +24,13 @@
             ;
 };
 
+// 右手側のキーも二重に反応する（チャタリング）対策（2026-11-25。左手側と同じ値）
+// 既定は押し・離しとも 5ms。離したときの跳ね返りを拾わないよう、離しを長めに待つ
+&kscan0 {
+        debounce-press-ms = <8>;
+        debounce-release-ms = <20>;
+};
+
 /* Trackball のリスナー */
 / {
     trackball_listener {
